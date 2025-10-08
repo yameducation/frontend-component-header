@@ -122,7 +122,9 @@ class DesktopHeader extends React.Component {
       intl,
       appMenu,
     } = this.props;
-    const logoProps = { src: logo, alt: logoAltText, href: logoDestination };
+
+    const marketingSiteUrl = getConfig().MARKETING_SITE_BASE_URL || '#';
+    const logoProps = { src: logo, alt: logoAltText, href: marketingSiteUrl };
     const logoClasses = getConfig().AUTHN_MINIMAL_HEADER ? 'mw-100' : null;
 
     return (
