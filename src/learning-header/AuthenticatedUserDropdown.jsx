@@ -10,8 +10,12 @@ import { Dropdown } from '@edx/paragon';
 import messages from './messages';
 
 const AuthenticatedUserDropdown = ({ intl, username }) => {
+  const dashboardHref = getConfig().MARKETING_SITE_BASE_URL
+  ? getConfig().MARKETING_SITE_BASE_URL
+  : `${getConfig().LMS_BASE_URL}/dashboard`;
+
   const dashboardMenuItem = (
-    <Dropdown.Item href={`${getConfig().LMS_BASE_URL}/dashboard`}>
+    <Dropdown.Item href={dashboardHref}>
       {intl.formatMessage(messages.dashboard)}
     </Dropdown.Item>
   );
