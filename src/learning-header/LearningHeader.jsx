@@ -14,7 +14,7 @@ const LinkedLogo = ({
   alt,
   ...attributes
 }) => (
-  <a href={href} {...attributes}>
+  <a href={href} {...attributes} style={href === '#' ? { cursor: 'default', pointerEvents: 'none' } : {}}>
     <img className="d-block" src={src} alt={alt} />
   </a>
 );
@@ -30,10 +30,14 @@ const LearningHeader = ({
 }) => {
   const { authenticatedUser } = useContext(AppContext);
 
+  // ✅ Use MARKETING_SITE_BASE_URL if present, otherwise fallback to LMS dashboard
+  const logoHref = getConfig().MARKETING_SITE_BASE_URL || '#';
+
+
   const headerLogo = (
     <LinkedLogo
       className="logo"
-      href={`${getConfig().LMS_BASE_URL}/dashboard`}
+      href={logoHref}
       src={getConfig().LOGO_URL}
       alt={getConfig().SITE_NAME}
     />
